@@ -147,9 +147,13 @@ a:visited {
 }
 
 .logo-mark {
-  width: 32px;
-  height: 32px;
+  width: 2.5rem;
+  height: 2.5rem;
   flex: none;
+  padding: 0.12rem;
+  background: var(--ivory);
+  border-radius: 0.55rem;
+  object-fit: contain;
 }
 
 .logo-word {
@@ -196,9 +200,11 @@ a:visited {
 
 .hero {
   display: grid;
-  gap: 1rem;
+  gap: 1.25rem;
   align-items: center;
-  padding: 1.75rem 0 2.25rem;
+  justify-items: center;
+  padding: 1.5rem 0 2.25rem;
+  text-align: center;
 }
 
 .kicker {
@@ -247,15 +253,26 @@ a:visited {
   margin: 1rem 0 0;
 }
 
-.hero-art {
-  width: min(100%, 36rem);
-  margin-inline: auto;
+.hero-logo,
+.links-logo {
+  display: block;
+  width: min(100%, 20rem);
+  margin: 0;
 }
 
-.hero-art svg {
+.hero-logo img,
+.links-logo img {
   display: block;
   width: 100%;
   height: auto;
+}
+
+.hero-copy {
+  width: min(100%, 36rem);
+}
+
+.hero .mission {
+  margin-inline: auto;
 }
 
 .pillar-band,
@@ -601,15 +618,9 @@ a:visited {
   text-align: center;
 }
 
-.links-panel h1 {
-  margin: 0;
-  font-size: clamp(2.15rem, 8vw, 3.15rem);
-  letter-spacing: 0.08em;
-  line-height: 1.05;
-}
-
-.links-panel .tagline::after {
-  margin-inline: auto;
+.links-logo {
+  width: min(100%, 17rem);
+  margin: 0.5rem auto 0.35rem;
 }
 
 .links-intro {
@@ -808,15 +819,25 @@ a:visited {
 
 @media (min-width: 60rem) {
   .hero {
-    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    justify-items: stretch;
     gap: 2.5rem;
-    padding: 3rem 0 3.5rem;
+    padding: 2.5rem 0 3.5rem;
+    text-align: left;
   }
 
-  .hero-art {
-    width: 100%;
-    max-width: none;
-    margin: 0;
+  .hero-logo {
+    width: min(100%, 24rem);
+    justify-self: center;
+  }
+
+  .hero-copy {
+    width: auto;
+    align-self: center;
+  }
+
+  .hero .mission {
+    margin-inline: 0;
   }
 
   .pillar-band,

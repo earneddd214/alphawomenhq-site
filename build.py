@@ -105,13 +105,12 @@ STROKE = (
     'fill="none" stroke="currentColor" stroke-width="1.7" '
     'stroke-linecap="round" stroke-linejoin="round"'
 )
-MARK = (
-    '<svg class="logo-mark" viewBox="0 0 32 32" width="32" height="32" '
-    'aria-hidden="true" focusable="false">'
-    '<circle cx="16" cy="16" r="15" fill="#F6D5DA"/>'
-    '<circle cx="16" cy="16" r="8.5" fill="none" stroke="#A8576C" stroke-width="1.8"/>'
-    '<circle cx="16" cy="16" r="2.5" fill="#C9A66B"/>'
-    "</svg>"
+ALLOWED_IMAGES = (
+    "assets/logo.webp",
+    "assets/logo.png",
+    "assets/mark.png",
+    "assets/favicon-32.png",
+    "assets/apple-touch-icon.png",
 )
 
 
@@ -449,10 +448,13 @@ def anchor(mode: str, depth: int, path: str, text: str, current: str | None = No
 def logo_html(mode: str, depth: int, site_name: str) -> str:
     if mode == "root":
         attr = 'href="#" data-href=""'
+        image = '<img class="logo-mark" alt="" width="192" height="192" data-src="assets/mark.png">'
     else:
         attr = f'href="{html.escape(href_for(depth, ""), quote=True)}"'
+        src = html.escape(href_for(depth, "assets/mark.png"), quote=True)
+        image = f'<img class="logo-mark" src="{src}" alt="" width="192" height="192">'
     return (
-        f'<a class="logo" {attr}>{MARK}'
+        f'<a class="logo" {attr}>{image}'
         f'<span class="logo-word">{html.escape(site_name)}</span></a>'
     )
 
@@ -607,10 +609,18 @@ def links_main(page: dict, site_name: str, tagline: str, depth: int) -> str:
         buttons.append(button_html(label, link_href(url, depth), url == "#"))
     buttons.append(button_html("Email", f"mailto:{page['email']}", False))
     intro = decorate(render_markdown(page["body"], depth))
+    logo = href_for(depth, "assets/logo.webp")
+    fallback = href_for(depth, "assets/logo.png")
     return (
         '    <div class="wrap links-panel">\n'
-        f"      <h1>{html.escape(site_name)}</h1>\n"
-        f'      <p class="tagline">{html.escape(tagline)}</p>\n'
+        f'      <h1 class="visually-hidden">{html.escape(site_name)}</h1>\n'
+        f'      <p class="visually-hidden">{html.escape(tagline)}</p>\n'
+        '      <picture class="links-logo">\n'
+        f'        <source srcset="{html.escape(logo, quote=True)}" type="image/webp">\n'
+        '        <img src="'
+        f'{html.escape(fallback, quote=True)}" width="960" height="802" '
+        'alt="ALPHA WOMEN. A letter A with a woman\'s profile, and the words Created for more.">\n'
+        "      </picture>\n"
         '      <div class="links-intro">\n'
         f"{intro}\n"
         "      </div>\n"
@@ -637,12 +647,10 @@ def missing_main() -> str:
 
 
 def head_assets(depth: int) -> str:
-    icon_href = href_for(depth, "assets/favicon.svg")
     png = href_for(depth, "assets/favicon-32.png")
     apple = href_for(depth, "assets/apple-touch-icon.png")
     css = href_for(depth, "assets/site.css")
     return (
-        f'  <link rel="icon" href="{icon_href}" type="image/svg+xml">\n'
         f'  <link rel="icon" href="{png}" type="image/png" sizes="32x32">\n'
         f'  <link rel="apple-touch-icon" href="{apple}" sizes="180x180">\n'
         f'  <link rel="stylesheet" href="{css}">'
@@ -658,7 +666,6 @@ def head_assets_404() -> str:
       var root = at === -1 ? "/" : path.slice(0, at + marker.length);
       window.__siteRoot = root;
       var files = [
-        ["icon", "assets/favicon.svg", "image/svg+xml", ""],
         ["icon", "assets/favicon-32.png", "image/png", "32x32"],
         ["apple-touch-icon", "assets/apple-touch-icon.png", "", "180x180"],
         ["stylesheet", "assets/site.css", "text/css", ""]
@@ -688,6 +695,10 @@ def foot_script_404() -> str:
       for (var i = 0; i < nodes.length; i++) {
         var suffix = nodes[i].getAttribute("data-href") || "";
         nodes[i].setAttribute("href", root + suffix);
+      }
+      var images = document.querySelectorAll("[data-src]");
+      for (var j = 0; j < images.length; j++) {
+        images[j].setAttribute("src", root + images[j].getAttribute("data-src"));
       }
     })();
   </script>"""
@@ -877,6 +888,34 @@ def check_forms(text: str, label: str) -> None:
         fail(f"{label} has a form")
 
 
+def check_images(page_file: Path, text: str, label: str) -> None:
+    for tag in re.findall(r"<img\b[^>]*>", text, flags=re.I):
+        if not re.search(r'\salt="[^"]*"', tag):
+            fail(f"{label} has an image without alt text")
+        src_match = re.search(r'\s(?:src|data-src)="([^"]*)"', tag)
+        if not src_match:
+            fail(f"{label} has an image without a source")
+        src = src_match.group(1)
+        if not any(src.endswith(name) for name in ALLOWED_IMAGES):
+            fail(f"{label} uses an unexpected image: {src}")
+        if src_match.group(0).strip().startswith("src="):
+            target = (page_file.parent / src).resolve()
+            try:
+                target.relative_to(DIST.resolve())
+            except ValueError:
+                fail(f"{label} image escapes the site: {src}")
+            if not target.is_file():
+                fail(f"{label} image is missing: {src}")
+        elif not (DIST / src).is_file():
+            fail(f"{label} image is missing: {src}")
+    for src in re.findall(r'\ssrcset="([^"]+)"', text):
+        if not any(src.endswith(name) for name in ALLOWED_IMAGES):
+            fail(f"{label} uses an unexpected image: {src}")
+        target = (page_file.parent / src).resolve()
+        if not target.is_file():
+            fail(f"{label} image is missing: {src}")
+
+
 def verify(pages: list[dict], email: str) -> None:
     if (DIST / "CNAME").exists() or (ROOT / "CNAME").exists():
         fail("the published site must not contain a CNAME file")
@@ -893,8 +932,9 @@ def verify(pages: list[dict], email: str) -> None:
             fail(f"{label} contains inline styling")
         if re.search(r'(?:href|src)="/', text):
             fail(f"{label} has a root-relative path")
-        if "tel:" in text.lower() or "<img" in text.lower():
-            fail(f"{label} has a phone link or an image")
+        if "tel:" in text.lower():
+            fail(f"{label} has a phone link")
+        check_images(page_file, text, label)
         check_links(page_file, text)
         check_data_hrefs(text, label)
         ids = re.findall(r'\sid="([^"]+)"', text)
