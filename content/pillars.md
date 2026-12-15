@@ -10,7 +10,7 @@ pillars:
   - name: "Boss Moves"
     description: "Encouragement for the woman at work, whether she leads a team, a shift, a business, or a brand-new plan."
   - name: "Grandmother's Wisdom"
-    description: "For the women who have lived a little longer and still have more to give."
+    description: "Quiet notes from grandmothers, with wisdom still worth passing on."
   - name: "Unbothered"
     description: "Ways to set other people's opinions down and stay with your own purpose."
   - name: "Rest & Renew"

@@ -1,9 +1,9 @@
 ---
 title: "ALPHA WOMEN"
 nav: "Home"
-summary: "For every woman from 20 to 65, including young mothers, mothers, single mothers, career women, and grandmothers. Stay committed to your purpose, and let the negativity wait outside."
+summary: "Encouragement for young mothers, mothers, single mothers, career women, and grandmothers. Stay committed to your purpose, and let the negativity wait outside."
 tagline: "Created for more"
-kicker: "For women 20 to 65"
+kicker: "Mothers, career women, grandmothers"
 pillars_heading: "What we share"
 pillars_lead: "Ten rooms of encouragement, from the kitchen to the school morning to the work that is yours."
 note_heading: "A note in the usual shape"
