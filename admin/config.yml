@@ -1,0 +1,215 @@
+# Decap CMS. Editors can change page text and the link-in-bio addresses.
+# GitHub login is not connected yet. See SETUP.md before adding base_url.
+# base_url is the OAuth proxy origin, not the website address.
+# Do not set it to alphawomenhq.com or to the GitHub Pages address.
+# Do not add the stylesheet, templates, or this file to a collection.
+
+backend:
+  name: github
+  repo: earneddd214/alphawomenhq-site
+  branch: main
+
+publish_mode: simple
+
+site_url: https://earneddd214.github.io/alphawomenhq-site
+display_url: https://earneddd214.github.io/alphawomenhq-site
+
+# Decap requires a media folder. The site build drops images, so this
+# folder cannot be used to change the pages' styling.
+media_folder: uploads
+public_folder: /uploads
+
+collections:
+  - name: pages
+    label: Pages
+    label_singular: Page
+    files:
+      - name: home
+        label: Home
+        file: content/home.md
+        fields:
+          - label: Title
+            name: title
+            widget: string
+          - label: Navigation label
+            name: nav
+            widget: string
+          - label: Mission line
+            name: summary
+            widget: text
+            hint: The short mission under the tagline. It is also the summary search engines would use later.
+          - label: Tagline
+            name: tagline
+            widget: string
+          - label: Small line above the title
+            name: kicker
+            widget: string
+          - label: Pillar section heading
+            name: pillars_heading
+            widget: string
+          - label: Pillar section introduction
+            name: pillars_lead
+            widget: text
+          - label: Sample note heading
+            name: note_heading
+            widget: string
+          - label: Sample note introduction
+            name: note_lead
+            widget: text
+            hint: Say that a post moves from a problem, to tips, to a solution.
+          - label: Contact heading
+            name: cta_heading
+            widget: string
+          - label: Contact invitation
+            name: cta_text
+            widget: text
+          - label: Contact button
+            name: cta_label
+            widget: string
+          - label: Sample note
+            name: body
+            widget: markdown
+            buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list]
+            hint: "The home page card. Use three headings: ## The problem, ## Tips, and ## Solution. Put the tips in a bullet list. End with a quote line (a line starting with > ) for a short encouragement, with no citation. Page text only. Raw HTML and images are removed when the site is published."
+      - name: mission
+        label: Mission & Vision
+        file: content/mission.md
+        fields:
+          - label: Title
+            name: title
+            widget: string
+          - label: Navigation label
+            name: nav
+            widget: string
+          - label: Summary
+            name: summary
+            widget: text
+            hint: One or two sentences shown under the page title.
+          - label: Body
+            name: body
+            widget: markdown
+            buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list]
+            hint: "Page text only. The stylesheet cannot be edited here. Raw HTML and images are removed when the site is published. For a section heading, start a line with ##. To link to another page on this site, use a root path such as /contact/."
+      - name: pillars
+        label: Content pillars
+        file: content/pillars.md
+        fields:
+          - label: Title
+            name: title
+            widget: string
+          - label: Navigation label
+            name: nav
+            widget: string
+          - label: Summary
+            name: summary
+            widget: text
+            hint: One or two sentences shown under the page title.
+          - label: Pillars
+            name: pillars
+            widget: list
+            summary: "{{fields.name}}"
+            hint: These names and descriptions also fill the grid on the home page.
+            fields:
+              - label: Name
+                name: name
+                widget: string
+              - label: Description
+                name: description
+                widget: text
+          - label: Introduction
+            name: body
+            widget: markdown
+            buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list]
+            hint: The introduction above the pillar list. Edit the pillars themselves in the list above this box.
+      - name: about
+        label: About
+        file: content/about.md
+        fields:
+          - label: Title
+            name: title
+            widget: string
+          - label: Navigation label
+            name: nav
+            widget: string
+          - label: Summary
+            name: summary
+            widget: text
+            hint: One or two sentences shown under the page title.
+          - label: Body
+            name: body
+            widget: markdown
+            buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list]
+            hint: "The founder story is still a placeholder. Keep the word Placeholder at the start of that paragraph until her own story replaces it. Raw HTML and images are removed when the site is published."
+      - name: contact
+        label: Contact
+        file: content/contact.md
+        fields:
+          - label: Title
+            name: title
+            widget: string
+          - label: Navigation label
+            name: nav
+            widget: string
+          - label: Summary
+            name: summary
+            widget: text
+            hint: One or two sentences shown under the page title.
+          - label: Body
+            name: body
+            widget: markdown
+            buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list]
+            hint: "Keep the email as a link. Use the address only in the visible text, and a mailto link behind it. Do not add a phone number or a form."
+      - name: links
+        label: Link in bio
+        file: content/links.md
+        fields:
+          - label: Title
+            name: title
+            widget: string
+            hint: Used in the footer. The big title on the page stays the site name.
+          - label: Navigation label
+            name: nav
+            widget: string
+          - label: Summary
+            name: summary
+            widget: text
+          - label: Website URL
+            name: website_url
+            widget: string
+            hint: Use / for this website's home page.
+            pattern: ['^(#|/(\S+)?|https?://\S+)$', 'Use /, a path like /contact/, or a full https address.']
+          - label: Facebook URL
+            name: facebook_url
+            widget: string
+            hint: "TODO until the account exists. Leave this as # and the button stays marked TODO. When the profile is ready, paste the full https address."
+            pattern: ['^(#|/(\S+)?|https?://\S+)$', 'Use # until the account exists, or paste a full https address.']
+          - label: Instagram URL
+            name: instagram_url
+            widget: string
+            hint: "TODO until the account exists. Leave this as # and the button stays marked TODO."
+            pattern: ['^(#|/(\S+)?|https?://\S+)$', 'Use # until the account exists, or paste a full https address.']
+          - label: TikTok URL
+            name: tiktok_url
+            widget: string
+            hint: "TODO until the account exists. Leave this as # and the button stays marked TODO."
+            pattern: ['^(#|/(\S+)?|https?://\S+)$', 'Use # until the account exists, or paste a full https address.']
+          - label: X URL
+            name: x_url
+            widget: string
+            hint: "TODO until the account exists. Leave this as # and the button stays marked TODO."
+            pattern: ['^(#|/(\S+)?|https?://\S+)$', 'Use # until the account exists, or paste a full https address.']
+          - label: YouTube URL
+            name: youtube_url
+            widget: string
+            hint: "TODO until the account exists. Leave this as # and the button stays marked TODO."
+            pattern: ['^(#|/(\S+)?|https?://\S+)$', 'Use # until the account exists, or paste a full https address.']
+          - label: Email address
+            name: email
+            widget: string
+            hint: The address only, such as hello@alphawomenhq.com. This is also the email in the footer.
+            pattern: ['^[^@\s]+@[^@\s]+\.[^@\s]+$', 'Use an email address like hello@alphawomenhq.com.']
+          - label: Introduction
+            name: body
+            widget: markdown
+            buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list]
+            hint: The short line above the buttons. Edit the button addresses in the fields above this box.
