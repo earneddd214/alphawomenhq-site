@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>{{DOCUMENT_TITLE}}</title>
+  <meta name="description" content="{{SUMMARY}}">
+  <link rel="canonical" href="{{CANONICAL}}">
+  <meta name="theme-color" content="#F6D5DA">
+  <meta property="og:title" content="{{DOCUMENT_TITLE}}">
+  <meta property="og:description" content="{{SUMMARY}}">
+  <meta property="og:url" content="{{CANONICAL}}">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&amp;family=Playfair+Display:ital,wght@0,500;0,600;1,500&amp;display=swap" rel="stylesheet">
+{{HEAD_ASSETS}}
+</head>
+<body class="{{BODY_CLASS}}">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-bar">
+      {{LOGO}}
+      <nav class="site-nav" aria-label="Primary">
+        <ul>
+{{NAV}}
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+{{MAIN}}
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-brand">
+        {{LOGO}}
+        <p class="footer-tagline">{{TAGLINE}}</p>
+      </div>
+      <div>
+        <p>A warm place for women from 20 to 65 — young mothers, mothers, single mothers, career women, and grandmothers — to stay with their purpose.</p>
+      </div>
+      <div>
+        <p class="footer-label">Pages</p>
+        <ul class="footer-links">
+{{FOOTER_NAV}}
+        </ul>
+      </div>
+      <div>
+        <p class="footer-label">Email</p>
+        <p><a href="mailto:{{EMAIL}}">{{EMAIL}}</a></p>
+      </div>
+    </div>
+    <div class="wrap footer-base">
+      <p>© 2026 {{SITE_NAME}}</p>
+    </div>
+  </footer>
+{{FOOT_SCRIPT}}
+</body>
+</html>
