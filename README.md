@@ -1,6 +1,6 @@
 # ALPHA WOMEN
 
-A small, warm website for women from 20 to 65. Page text lives in [`content/`](content/). One stylesheet, [`assets/site.css`](assets/site.css), is shared by every page. The editing screen cannot change it.
+A small, warm website for young mothers, mothers, single mothers, career women, and grandmothers. Page text lives in [`content/`](content/). One stylesheet, [`assets/site.css`](assets/site.css), is shared by every page. The editing screen cannot change it.
 
 The site is set up for GitHub Pages at <https://earneddd214.github.io/alphawomenhq-site/>. `alphawomenhq.com` is not connected. Setup, the editor login, and the later domain steps are in [SETUP.md](SETUP.md).
 
